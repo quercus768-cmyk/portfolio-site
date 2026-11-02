@@ -433,9 +433,9 @@ h1::after{content:"";display:block;width:110px;height:4px;margin-top:22px;backgr
 .pr-card li b{font-weight:700;color:var(--c1)}
 .pr-cta{padding-top:22px;align-self:end}
 .pr-info{margin-bottom:0;align-self:start;grid-column:1/-1;justify-self:center;width:calc((100% - 20px)/2)}
-.pr-info:nth-of-type(5){width:100%;margin-bottom:20px}
-.pr-info:nth-of-type(5) ul{display:block;column-count:2;column-gap:44px}
-.pr-info:nth-of-type(5) li{break-inside:avoid;margin-bottom:10px}
+.pr-info:nth-last-of-type(2){width:100%;margin-bottom:20px}
+.pr-info:nth-last-of-type(2) ul{display:block;column-count:2;column-gap:44px}
+.pr-info:nth-last-of-type(2) li{break-inside:avoid;margin-bottom:10px}
 .pr-price a:hover{filter:brightness(1.06)}
 .pr-price a:focus-visible{outline:2px solid #FBC13B;outline-offset:3px}
 @media(min-width:881px){.pr-grid{width:min(100%,max(80%,740px));margin-left:auto;margin-right:auto}}
@@ -443,7 +443,7 @@ h1::after{content:"";display:block;width:110px;height:4px;margin-top:22px;backgr
 .pr-card.pr-info h3{color:var(--gold);margin-top:0;font-family:"Ysabeau Infant",sans-serif;font-weight:700;font-size:21px;letter-spacing:.08em;text-transform:uppercase;line-height:1.25;margin-bottom:14px}
 .pr-info p{font-size:var(--fs-text);line-height:1.25;margin:0 0 12px}
 .pr-note{padding-top:12px;border-top:1px solid rgba(36,47,126,.18);color:var(--muted);font-weight:600}
-@media(max-width:880px){.pr-grid{grid-template-columns:1fr}.pr-info{width:100%}.pr-info:nth-of-type(5) ul{column-count:1}.pr-info{margin-bottom:20px}.pr-info:last-child{margin-bottom:0}}
+@media(max-width:880px){.pr-grid{grid-template-columns:1fr}.pr-info{width:100%}.pr-info:nth-last-of-type(2) ul{column-count:1}.pr-info{margin-bottom:20px}.pr-info:last-child{margin-bottom:0}}
 @media(max-width:880px){.pr-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.case.pres{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){:root{--pad:24px}}
@@ -765,6 +765,22 @@ h1::after{content:"";display:block;width:110px;height:4px;margin-top:22px;backgr
 @media(max-width:380px){
   .top .brand{flex-basis:100%}
 }
+
+/* Стоимость сайтов: три сравнимых тарифа, вариант А, 02.11.2026 */
+.pr-grid{width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pr-card:not(.pr-info) .pr-top{flex-direction:column;gap:12px}
+.pr-card:not(.pr-info) .pr-time{white-space:normal}
+.pr-card:not(.pr-info) .pr-time svg{flex-shrink:0}
+.pr-card:not(.pr-info) .pr-lab{overflow-wrap:break-word}
+@supports not (grid-template-rows:subgrid){
+  @media(min-width:1101px){
+    .pr-card:not(.pr-info) .pr-top{min-height:150px}
+    .pr-card:not(.pr-info) h3{min-height:90px}
+    .pr-card:not(.pr-info) .pr-desc{min-height:280px}
+  }
+}
+@media(min-width:761px) and (max-width:1100px){.pr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.pr-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -1077,9 +1093,8 @@ h1::after{content:"";display:block;width:110px;height:4px;margin-top:22px;backgr
   <h2>Стоимость создания сайтов</h2>
   <div class="pr-grid">
 <article class="pr-card"><div class="pr-top"><span class="pr-lab">01 / ЗНАКОМСТВО С БИЗНЕСОМ</span><span class="pr-time"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>5 рабочих дней</span></div><h3>Сайт-визитка</h3><p class="pr-desc">Компактный сайт для эксперта или небольшого бизнеса. Представит ваши услуги, преимущества и способы связи, поможет посетителю быстро найти нужную информацию.</p><div class="pr-price"><a href="#kontakty" title="Перейти к контактам">от 15 000 ₽</a></div><div class="pr-list"><h4>Что входит в стоимость</h4><ul><li>Анализ задачи и содержания сайта.</li><li>Разработка структуры из 5–8 смысловых блоков.</li><li>Подготовка заголовков и текстов, раскрывающих услуги и преимущества.</li></ul></div></article>
-<article class="pr-card"><div class="pr-top"><span class="pr-lab">02 / ОДИН ПРОДУКТ ИЛИ УСЛУГА</span><span class="pr-time"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>10–15 рабочих дней</span></div><h3>Продающий лендинг</h3><p class="pr-desc">Одностраничный сайт для продвижения одного продукта или услуги. Раскроет ценность предложения, покажет преимущества и поможет посетителю принять решение об обращении или заказе.</p><div class="pr-price"><a href="#kontakty" title="Перейти к контактам">от 30 000 ₽</a></div><div class="pr-list"><h4>Что входит в стоимость</h4><ul><li>Анализ продукта, аудитории и конкурентов.</li><li>Проработка мотивов выбора и возможных сомнений покупателей.</li><li>Продающая структура до 8 смысловых экранов.</li><li>Заголовки и тексты с последовательной аргументацией.</li></ul></div></article>
-<article class="pr-card"><div class="pr-top"><span class="pr-lab">03 / НЕСКОЛЬКО УСЛУГ</span><span class="pr-time"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>20–25 рабочих дней</span></div><h3>Лендинг с большим объёмом информации</h3><p class="pr-desc">Для экспертов и бизнеса с несколькими услугами или направлениями. Поможет представить большой объём материалов в понятной структуре.</p><div class="pr-price"><a href="#kontakty" title="Перейти к контактам">от 45 000 ₽</a></div><div class="pr-list"><h4>Что входит в стоимость</h4><ul><li>Анализ аудитории, услуг и согласованного объёма материалов.</li><li>Систематизация информации, выделение главного.</li><li>Разработка структуры из 12–15 смысловых блоков.</li><li>Продающие тексты и представление нескольких услуг или направлений.</li></ul></div></article>
-<article class="pr-card"><div class="pr-top"><span class="pr-lab">04 / НЕСКОЛЬКО СТРАНИЦ</span><span class="pr-time"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>30 рабочих дней</span></div><h3>Многостраничный сайт</h3><p class="pr-desc">Для экспертов и компаний с несколькими направлениями деятельности. Поможет организовать услуги и информацию на отдельных страницах, чтобы посетители могли подробно знакомиться с предложениями и удобно переходить между разделами.</p><div class="pr-price"><a href="#kontakty" title="Перейти к контактам">от 70 000 ₽</a></div><div class="pr-list"><h4>Что входит в стоимость</h4><ul><li>Анализ направлений бизнеса и структуры сайта.</li><li>Разработка системы разделов и навигации.</li><li>До 5 страниц, по 5–7 смысловых экранов на каждой.</li><li>Структура, заголовки и необходимые тексты для страниц.</li></ul></div></article>
+<article class="pr-card"><div class="pr-top"><span class="pr-lab">02 / ОДИН ИЛИ НЕСКОЛЬКО ПРОДУКТОВ И УСЛУГ</span><span class="pr-time"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>15–25 рабочих дней</span></div><h3>Продающий лендинг</h3><p class="pr-desc">Одностраничный сайт для презентации одного или нескольких продуктов, услуг или направлений бизнеса. Поможет раскрыть преимущества предложения, ответить на вопросы покупателей и подвести посетителя к обращению или заказу.</p><div class="pr-price"><a href="#kontakty" title="Перейти к контактам">от 35 000 ₽</a></div><div class="pr-list"><h4>Что входит в стоимость</h4><ul><li>Анализ продукта, услуг, целевой аудитории и конкурентов.</li><li>Проработка преимуществ, мотивов выбора и возможных сомнений покупателей.</li><li>Систематизация информации, выделение главного.</li><li>Разработка продающей структуры до 12 смысловых блоков.</li><li>Заголовки и тексты с последовательной аргументацией.</li></ul></div></article>
+<article class="pr-card"><div class="pr-top"><span class="pr-lab">03 / НЕСКОЛЬКО СТРАНИЦ</span><span class="pr-time"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>от 30 рабочих дней</span></div><h3>Многостраничный сайт</h3><p class="pr-desc">Сайт для бизнеса с несколькими услугами, направлениями деятельности или большим объёмом информации. Каждая важная тема получает отдельную страницу, а удобное меню помогает посетителю быстро найти нужное предложение и перейти к обращению.</p><div class="pr-price"><a href="#kontakty" title="Перейти к контактам">от 60 000 ₽</a></div><div class="pr-list"><h4>Что входит в стоимость</h4><ul><li>Анализ направлений бизнеса, аудитории и содержания сайта.</li><li>Разработка структуры сайта, системы разделов и навигации.</li><li>До 5 страниц, по 5–7 смысловых блоков на каждой.</li><li>Индивидуальная структура, заголовки и необходимые тексты для каждой страницы.</li><li>Единое визуальное оформление и удобные переходы между страницами.</li></ul></div></article>
 <article class="pr-card pr-info"><h3>В стоимость каждого сайта входит</h3><ul><li>Дизайн и сборка сайта.</li><li>Подбор или создание изображений под стиль сайта.</li><li>Три варианта индивидуального оформления первого экрана на выбор.</li><li>Мобильная адаптация.</li><li>Настройка форм и приёма заявок.</li><li>Настройка Яндекс Метрики и целей.</li><li>Базовая SEO-настройка и Вебмастер.</li><li>Проверка, запуск сайта и передача доступов.</li></ul></article>
 <article class="pr-card pr-info"><h3>От чего зависит окончательная стоимость?</h3><p>Цена зависит от объёма и сложности работ.</p><ul><li>Состав проекта, сроки и стоимость согласуем до начала разработки.</li><li>Дополнительные задачи оплачиваются отдельно.</li></ul></article>
   </div>
